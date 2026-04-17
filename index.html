@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GymPulse — Daily Workout Tracker</title>
+  <meta name="description" content="GymPulse helps gym members follow structured daily workout plans with video demos, set/rep tracking, and workout completion logging."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚡</div>
+      <span>GymPulse</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="today" id="nav-today">
+        <span class="nav-icon">🔥</span>
+        <span>Today's Workout</span>
+      </a>
+      <a href="#" class="nav-item" data-page="schedule" id="nav-schedule">
+        <span class="nav-icon">📅</span>
+        <span>Week Schedule</span>
+      </a>
+      <a href="#" class="nav-item" data-page="history" id="nav-history">
+        <span class="nav-icon">📊</span>
+        <span>Progress</span>
+      </a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="avatar">JD</div>
+      <div class="profile-info">
+        <div class="profile-name">John Doe</div>
+        <div class="profile-tag">Gym Member</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="mobile-logo">⚡ GymPulse</div>
+    <div class="mobile-avatar">JD</div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+
+    <!-- DASHBOARD PAGE -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Good Evening, John! 💪</h1>
+          <p class="page-subtitle">Ready to crush your goals today?</p>
+        </div>
+        <div class="date-badge" id="currentDate"></div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card card-glow-orange">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-value" id="streakCount">0</div>
+          <div class="stat-label">Day Streak</div>
+        </div>
+        <div class="stat-card card-glow-purple">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="workoutsDone">0</div>
+          <div class="stat-label">Workouts Done</div>
+        </div>
+        <div class="stat-card card-glow-blue">
+          <div class="stat-icon">⏱️</div>
+          <div class="stat-value" id="totalMinutes">0</div>
+          <div class="stat-label">Total Minutes</div>
+        </div>
+        <div class="stat-card card-glow-green">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="setsCompleted">0</div>
+          <div class="stat-label">Sets Completed</div>
+        </div>
+      </div>
+
+      <!-- Weekly Progress -->
+      <div class="section-title">This Week</div>
+      <div class="week-grid" id="weekGrid">
+        <!-- Injected by JS -->
+      </div>
+
+      <!-- Today's Workout Preview -->
+      <div class="section-title">Today's Workout</div>
+      <div class="today-preview-card" id="todayPreview">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- TODAY'S WORKOUT PAGE -->
+    <section class="page" id="page-today">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="todayWorkoutTitle">Today's Workout</h1>
+          <p class="page-subtitle" id="todayWorkoutSubtitle">Stay focused. Stay strong.</p>
+        </div>
+        <button class="complete-workout-btn" id="completeWorkoutBtn">Mark Complete ✅</button>
+      </div>
+
+      <!-- Exercise List -->
+      <div class="exercise-list" id="exerciseList">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- SCHEDULE PAGE -->
+    <section class="page" id="page-schedule">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Weekly Schedule</h1>
+          <p class="page-subtitle">Your full week plan at a glance</p>
+        </div>
+      </div>
+      <div class="schedule-grid" id="scheduleGrid">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- HISTORY PAGE -->
+    <section class="page" id="page-history">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Your Progress</h1>
+          <p class="page-subtitle">Track your fitness journey</p>
+        </div>
+      </div>
+
+      <div class="progress-overview">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="68" class="ring-bg"/>
+            <circle cx="80" cy="80" r="68" class="ring-fill" id="weekRingFill"
+              stroke-dasharray="427" stroke-dashoffset="427"/>
+          </svg>
+          <div class="ring-label">
+            <span id="ringPercent">0%</span>
+            <small>This Week</small>
+          </div>
+        </div>
+        <div class="progress-stats">
+          <div class="progress-stat">
+            <div class="ps-label">Workouts Completed</div>
+            <div class="ps-val" id="histWorkouts">0 / 6</div>
+          </div>
+          <div class="progress-stat">
+            <div class="ps-label">Total Sets Done</div>
+            <div class="ps-val" id="histSets">0</div>
+          </div>
+          <div class="progress-stat">
+            <div class="ps-label">Active Days</div>
+            <div class="ps-val" id="histDays">0</div>
+          </div>
+          <div class="progress-stat">
+            <div class="ps-label">Current Streak</div>
+            <div class="ps-val" id="histStreak">0 days 🔥</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Workout Log</div>
+      <div class="workout-log" id="workoutLog">
+        <div class="empty-log">No workouts logged yet. Start training! 🏋️</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Video Modal -->
+  <div class="modal-overlay" id="videoModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Exercise Demo</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="video-wrap">
+        <iframe id="videoFrame" src="" frameborder="0" allowfullscreen
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+        </iframe>
+      </div>
+      <div class="modal-info">
+        <div class="modal-muscle" id="modalMuscle"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
